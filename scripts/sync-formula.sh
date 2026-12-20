@@ -27,9 +27,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 
 curl_gh() {
-	local auth=()
-	[ -n "${GITHUB_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
-	curl -fsSL --retry 3 "${auth[@]}" "$@"
+	curl -fsSL --retry 3 ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} "$@"
 }
 
 sha256() {

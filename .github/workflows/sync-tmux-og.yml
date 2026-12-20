@@ -28,6 +28,11 @@ jobs:
         run: |
           if git diff --quiet -- Formula; then
             echo "Nothing to change."
+            # A sync PR left open by a since-reverted drift would reintroduce it.
+            if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -qx OPEN; then
+              gh pr close "$BRANCH" --delete-branch \
+                --comment "Formula is current again; closing."
+            fi
             exit 0
           fi
           version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/tmux-bidi.rb)
