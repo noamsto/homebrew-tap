@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/*.sh
+
+  brew:
+    name: brew (macos-15)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # brew only installs formulae that live in a tap, so expose the checkout as one.
+      - name: Link checkout as tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/noamsto"
+          mkdir -p "$tap_dir"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir/homebrew-tap"
+      - run: brew install --build-from-source noamsto/tap/tmux-bidi
+      - run: brew test noamsto/tap/tmux-bidi
+      # No --new: its notability checks are for homebrew-core submissions.
+      - run: brew audit --strict noamsto/tap/tmux-bidi

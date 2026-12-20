@@ -1,0 +1,49 @@
+name: sync-tmux-og
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: sync-tmux-og
+
+env:
+  BRANCH: sync/tmux-og
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite formula
+        run: bash scripts/sync-formula.sh
+      - name: Open or update PR
+        run: |
+          if git diff --quiet -- Formula; then
+            echo "Nothing to change."
+            exit 0
+          fi
+          version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Formula/tmux-bidi.rb)
+          git switch -C "$BRANCH"
+          git add Formula/tmux-bidi.rb
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "tmux-bidi: sync with tmux-og ($version)"
+          git push --force origin "$BRANCH"
+          printf 'Automated sync with [noamsto/tmux-og](https://github.com/noamsto/tmux-og) main.\n\nNew version: `%s`\n' \
+            "$version" >"$RUNNER_TEMP/body.md"
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -qx OPEN; then
+            gh pr edit "$BRANCH" --title "tmux-bidi: sync with tmux-og" \
+              --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main \
+              --title "tmux-bidi: sync with tmux-og" \
+              --body-file "$RUNNER_TEMP/body.md"
+          fi
