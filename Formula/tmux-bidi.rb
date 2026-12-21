@@ -29,18 +29,23 @@ class TmuxBidi < Formula
   conflicts_with "tmux", because: "both install a `tmux` binary"
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/76cf1eea60edfe1d7624a3eec8e30318ec6309c1/patches/tmux-display-popup-control-client.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-display-popup-control-client.patch"
     sha256 "78555ad48b9816a5a9a31bb96f23b898ce66d40369b8df131f00ad148d26a618"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/76cf1eea60edfe1d7624a3eec8e30318ec6309c1/patches/tmux-bidi-fribidi.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-bidi-fribidi.patch"
     sha256 "4f8dd3c9f1c203ef6775ccdb597e6fe7e769e5e6363f44c4cf81b84342deab53"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/76cf1eea60edfe1d7624a3eec8e30318ec6309c1/patches/tmux-bidi-layout-cells.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-bidi-layout-cells.patch"
     sha256 "194529163d01d5adfa84e665d2144044286a6392c7849f1e622c04cfd9e49159"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-scroll-layout.patch"
+    sha256 "b2a06f7497c989e25dda7c7d4cfc7e3d6d9bef1f07a13d5d1588b24f0dcbcce1"
   end
 
   # runs a server as a test
