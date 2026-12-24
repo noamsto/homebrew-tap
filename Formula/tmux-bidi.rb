@@ -1,9 +1,9 @@
 class TmuxBidi < Formula
   desc "Terminal multiplexer with FriBidi bidirectional text layout"
   homepage "https://github.com/noamsto/tmux-og"
-  url "https://github.com/tmux/tmux/archive/9c427b7d94110a6b7d6d4a651c84a10795bd677d.tar.gz"
-  version "3.9-next-20261214-9c427b7"
-  sha256 "6e90faa35eca5066475eb1907a5c27867a7c267b97630359285c3645750a2591"
+  url "https://github.com/tmux/tmux/archive/e7ca7fb161700b4b01fb47e915dd4051f1938a15.tar.gz"
+  version "3.9-next-20261221-e7ca7fb"
+  sha256 "c5122324250cf57e5850fbf51583c4a36d19ae85618fb5ef3c229262d931cf3e"
   license "ISC"
 
   livecheck do
@@ -29,23 +29,33 @@ class TmuxBidi < Formula
   conflicts_with "tmux", because: "both install a `tmux` binary"
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-display-popup-control-client.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-display-popup-control-client.patch"
     sha256 "78555ad48b9816a5a9a31bb96f23b898ce66d40369b8df131f00ad148d26a618"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-bidi-fribidi.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-fribidi.patch"
     sha256 "4f8dd3c9f1c203ef6775ccdb597e6fe7e769e5e6363f44c4cf81b84342deab53"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-bidi-layout-cells.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-layout-cells.patch"
     sha256 "194529163d01d5adfa84e665d2144044286a6392c7849f1e622c04cfd9e49159"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/604f5ff1a46381de010ae55d21f0e6bf4aab3901/patches/tmux-scroll-layout.patch"
-    sha256 "b2a06f7497c989e25dda7c7d4cfc7e3d6d9bef1f07a13d5d1588b24f0dcbcce1"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-scroll-layout.patch"
+    sha256 "08a1e8db7bc29769e173a1b511e10814ed3ee1851570c9f7c319a68273b5fa36"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-direction.patch"
+    sha256 "b8fb16b95523ea94da0a5a2124736252321893faf5af68d64eb193d62bf35100"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-swap-arrows.patch"
+    sha256 "e5ce647597b505a5b168e7f5320bcc1960cf0e57f44dc0e96c66da105675b432"
   end
 
   # runs a server as a test
