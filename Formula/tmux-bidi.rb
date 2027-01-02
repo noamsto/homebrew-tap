@@ -29,33 +29,38 @@ class TmuxBidi < Formula
   conflicts_with "tmux", because: "both install a `tmux` binary"
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-display-popup-control-client.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-display-popup-control-client.patch"
     sha256 "78555ad48b9816a5a9a31bb96f23b898ce66d40369b8df131f00ad148d26a618"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-fribidi.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-bidi-fribidi.patch"
     sha256 "4f8dd3c9f1c203ef6775ccdb597e6fe7e769e5e6363f44c4cf81b84342deab53"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-layout-cells.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-bidi-layout-cells.patch"
     sha256 "194529163d01d5adfa84e665d2144044286a6392c7849f1e622c04cfd9e49159"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-scroll-layout.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-scroll-layout.patch"
     sha256 "08a1e8db7bc29769e173a1b511e10814ed3ee1851570c9f7c319a68273b5fa36"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-direction.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-bidi-direction.patch"
     sha256 "b8fb16b95523ea94da0a5a2124736252321893faf5af68d64eb193d62bf35100"
   end
 
   patch do
-    url "https://raw.githubusercontent.com/noamsto/tmux-og/7872932d970f8df879ae32f0d9c3bbb4b8910134/patches/tmux-bidi-swap-arrows.patch"
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-bidi-swap-arrows.patch"
     sha256 "e5ce647597b505a5b168e7f5320bcc1960cf0e57f44dc0e96c66da105675b432"
+  end
+
+  patch do
+    url "https://raw.githubusercontent.com/noamsto/tmux-og/55d27449f42de8c21c080392c4be6f2c7629b00f/patches/tmux-bidi-status.patch"
+    sha256 "d83b85d0de11cefeeef9b29957562acf076d57bd1ef755d8f9f9c95434dec15d"
   end
 
   # runs a server as a test
